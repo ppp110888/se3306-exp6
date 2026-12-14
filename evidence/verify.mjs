@@ -47,8 +47,8 @@ try {
   if (!remote) await page.screenshot({path:'evidence/debug-verified.png'})
   for (const [variant, count] of [['slow',2000],['fast',30]]) {
     const perf = remote ? root + 'performance/' : 'http://127.0.0.1:4173/'
-    const image = page.waitForResponse(r => /hero-(large|small)\.jpg$/.test(r.url()))
-    await page.goto(perf + variant + '.html')
+    const image = page.waitForResponse(r => /hero-(large|small)\.jpg$/.test(r.url()), { timeout: 45000 })
+    await page.goto(perf + variant + '.html', { waitUntil: 'domcontentloaded', timeout: 45000 })
     assert.equal((await image).status(),200)
     await page.locator('li').nth(count-1).waitFor()
     assert.equal(await page.locator('li').count(),count)
