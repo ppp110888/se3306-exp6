@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>观影清单 · 问题版</title>
+    <!-- 问题 1：同步长任务，阻塞首屏 -->
+    <script>
+      const start = Date.now()
+      while (Date.now() - start < 900) {
+        /* 故意空转 900ms，模拟阻塞主线程 */
+      }
+    </script>
+    <!-- 问题 2：首屏大图没有尺寸与懒加载，直接撑开布局 -->
+    <link rel="stylesheet" href="/src/slow/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/slow/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>观影清单 · 优化版</title>
+    <style>
+      /* 首屏骨架：先把版面占住，避免布局抖动 */
+      #app { min-height: 100vh; }
+      .hero { aspect-ratio: 16 / 9; background: #e9ecef; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/fast/main.ts"></script>
+  </body>
+</html>
