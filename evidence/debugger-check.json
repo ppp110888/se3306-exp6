@@ -1,0 +1,14 @@
+[
+  {
+    "function": "getUser",
+    "line": 21,
+    "expression": "id",
+    "value": 42
+  },
+  {
+    "function": "request",
+    "line": 4,
+    "expression": "token",
+    "value": null
+  }
+]
